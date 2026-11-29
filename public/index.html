@@ -4,6 +4,48 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Hydraulic Services Tuning Report</title>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="theme-color" content="#1a7a5e"/>
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Tuning Report"/>
+<script>
+/* ─── PWA: installability + offline (enables Chrome's "Open in app") ──────────
+   Registers a service worker and captures the install prompt so the site is
+   installable as an app. Only runs on the hosted site — a downloaded/offline
+   copy (file://) is left untouched. */
+(function(){
+  if (location.protocol === 'file:') return;
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
+  }
+  var deferred = null;
+  function showInstallBtn(){
+    if (document.getElementById('pwaInstallBtn') || !document.body) return;
+    var b = document.createElement('button');
+    b.id = 'pwaInstallBtn'; b.type = 'button'; b.textContent = '⬇ Install app';
+    b.title = 'Install this report as an app';
+    b.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:99999;display:inline-flex;align-items:center;gap:6px;background:#1a7a5e;color:#fff;border:none;border-radius:22px;padding:11px 18px;font:600 13px/1 system-ui,Segoe UI,Arial,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.22);cursor:pointer';
+    b.onmouseenter = function(){ b.style.background = '#0f5740'; };
+    b.onmouseleave = function(){ b.style.background = '#1a7a5e'; };
+    b.onclick = function(){
+      if (!deferred) return;
+      deferred.prompt();
+      (deferred.userChoice || Promise.resolve()).finally(function(){ deferred = null; b.remove(); });
+    };
+    document.body.appendChild(b);
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e;
+    if (document.body) showInstallBtn(); else window.addEventListener('DOMContentLoaded', showInstallBtn);
+  });
+  window.addEventListener('appinstalled', function(){
+    deferred = null; var b = document.getElementById('pwaInstallBtn'); if (b) b.remove();
+  });
+})();
+</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--teal:#1a7a5e;--teal-d:#0f5740;--teal-l:#e8f5f0;--blue:#1e5fa8;--blue-l:#e8f0fa;--amber:#d4820a;--amber-l:#fdf3e0;--red:#c0392b;--grey:#f7f6f3;--border:#d8d5ce;--text:#2c2c28;--muted:#636159}
