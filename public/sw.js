@@ -1,7 +1,7 @@
 // Service worker for the Hydraulic Tuning Report PWA.
 // Required (with the manifest) for Chrome to offer "Open in app" / install, and
 // it also makes the app work offline once it has been opened online.
-const CACHE = 'htp-cache-v1';
+const CACHE = 'htp-cache-v2';
 const APP_SHELL = [
   '/',
   '/index.html',
